@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Diamond Archive — Baseball History</title>
+<meta name="description" content="An unofficial, fan-made trip through baseball history: eras, records, World Series champions, Hall of Fame, Negro leagues, ballparks and the Yankees.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#f4ecd9;color:#17233b}
+a{color:#9b1c2e}button,input,select{font:inherit}
+.hero{background:linear-gradient(160deg,rgba(10,25,55,.94),rgba(10,25,55,.72)),repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 28px);color:#fff;padding:54px 18px 34px;text-align:center;border-bottom:8px solid #b91c2e}
+.kicker{letter-spacing:.28em;text-transform:uppercase;font:700 12px Arial,sans-serif;color:#f5c542}
+h1{font-size:clamp(42px,9vw,92px);line-height:.92;margin:12px auto;max-width:900px;text-transform:uppercase}
+.hero p{max-width:760px;margin:14px auto;font-size:clamp(17px,3vw,22px);line-height:1.5}
+.ball{width:92px;height:92px;border-radius:50%;background:#fff;margin:18px auto;position:relative;box-shadow:0 12px 30px #0008;overflow:hidden}
+.ball:before,.ball:after{content:"";position:absolute;top:-10px;width:55px;height:112px;border:4px dashed #c1272d;border-radius:50%}
+.ball:before{left:-32px}.ball:after{right:-32px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.stats div{background:#ffffff18;border:1px solid #ffffff55;border-radius:14px;padding:12px 16px;min-width:132px}
+.stats b{display:block;font-size:30px;color:#f5c542}.stats span{font:700 11px Arial;text-transform:uppercase;letter-spacing:.12em}
+nav{position:sticky;top:0;z-index:20;background:#0a1937;display:flex;gap:8px;overflow-x:auto;padding:10px;scrollbar-width:none}
+nav a{color:#fff;text-decoration:none;white-space:nowrap;background:#ffffff18;padding:10px 14px;border-radius:999px;font:700 14px Arial}
+nav a:hover{background:#b91c2e}
+main{max-width:1180px;margin:auto;padding:22px 14px 50px}
+section{padding:34px 0 8px}h2{font-size:clamp(32px,6vw,54px);margin:0 0 8px;text-transform:uppercase;line-height:1}
+.lead{font-size:18px;line-height:1.55;max-width:850px}.rule{height:5px;background:linear-gradient(90deg,#b91c2e 0 33%,#f5c542 33% 66%,#173a75 66%);border-radius:99px;margin:14px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fffaf0;border:1px solid #d8c9a3;border-top:6px solid #173a75;border-radius:18px;padding:18px;box-shadow:0 8px 22px #3b2d1020}
+.card.red{border-top-color:#b91c2e}.card.gold{border-top-color:#d99a16}.card h3{margin:4px 0 8px;font-size:24px}.card p{line-height:1.5}
+.year{font:900 13px Arial;letter-spacing:.14em;color:#b91c2e}.big{font-size:46px;font-weight:900;line-height:1;color:#173a75}
+figure{margin:0;background:#111;border-radius:18px;overflow:hidden}figure img{width:100%;height:310px;object-fit:cover;display:block;filter:sepia(.18)}
+figcaption{color:#fff;padding:11px 14px;font:13px Arial;line-height:1.4}figcaption a{color:#f5c542}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.controls input,.controls select{flex:1 1 230px;padding:15px;border:2px solid #173a75;border-radius:14px;background:#fff;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chip{border:2px solid #173a75;background:#fff;color:#173a75;border-radius:999px;padding:9px 14px;font:700 14px Arial;cursor:pointer}
+.chip.active{background:#b91c2e;border-color:#b91c2e;color:#fff}
+.result{cursor:pointer;text-align:left;width:100%}.result:hover{transform:translateY(-2px)} .tag{display:inline-block;background:#173a75;color:#fff;border-radius:999px;padding:3px 9px;font:700 11px Arial;text-transform:uppercase}
+#detail{display:none;background:#0a1937;color:#fff;border-radius:20px;padding:22px;margin:16px 0}#detail h3{font-size:34px;margin:6px 0}#detail p{font-size:18px;line-height:1.55}
+.bar-row{display:grid;grid-template-columns:34px 1fr 76px;gap:10px;align-items:center;margin:13px 0;font-family:Arial}
+.bar{height:18px;background:#e5dcc4;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#173a75,#b91c2e);border-radius:99px}
+table{width:100%;border-collapse:collapse;background:#fffaf0;border-radius:16px;overflow:hidden}th,td{padding:13px;text-align:left;border-bottom:1px solid #e0d2ae}th{background:#173a75;color:#fff;font-family:Arial}
+.timeline{border-left:5px solid #b91c2e;margin-left:8px;padding-left:22px}.timeline article{position:relative;padding:0 0 22px}.timeline article:before{content:"";position:absolute;left:-33px;top:5px;width:16px;height:16px;background:#f5c542;border:4px solid #b91c2e;border-radius:50%}
+.timeline h3{margin:2px 0}.timeline p{line-height:1.5;margin:5px 0}
+.quiz{background:#173a75;color:#fff;border-radius:22px;padding:24px}.quiz button{display:block;width:100%;text-align:left;margin:9px 0;padding:14px;border-radius:12px;border:0;background:#fff;color:#17233b;cursor:pointer;font-weight:700}
+.quiz button.correct{background:#b7e4c7}.quiz button.wrong{background:#ffc9c9}.fact{background:#fff3cd;border:2px dashed #b91c2e;border-radius:18px;padding:20px;font-size:20px;line-height:1.5}
+.primary{background:#b91c2e;color:#fff;border:0;border-radius:999px;padding:13px 20px;font:800 15px Arial;cursor:pointer}
+footer{background:#0a1937;color:#dbe4ff;padding:34px 18px;line-height:1.6}footer div{max-width:1100px;margin:auto}
+@media(max-width:640px){.hero{padding-top:36px}figure img{height:240px}.bar-row{grid-template-columns:28px 1fr 62px;font-size:14px}th,td{padding:10px 8px;font-size:14px}main{padding-inline:12px}}
+</style></head><body>
+<header class="hero">
+<div class="kicker">Est. 1846 • Still arguing about the lineup</div><div class="ball" aria-hidden="true"></div>
+<h1>The Diamond Archive</h1>
+<p>Baseball history without the boring parts: the eras, impossible records, World Series drama, Cooperstown, the Negro leagues, legendary ballparks — and a whole wing for the Yankees.</p>
+<div class="stats">
+<div><b>122</b><span>World Series thru 2026</span></div><div><b>27</b><span>Yankees titles</span></div>
+<div><b>354</b><span>Hall of Famers</span></div><div><b>762</b><span>Career home runs</span></div><div><b>4,256</b><span>Career hits</span></div>
+</div></header>
+<nav aria-label="Sections"><a href="#eras">Eras</a><a href="#search">Player & Team Search</a><a href="#leaders">Stats Leaders</a><a href="#series">World Series</a><a href="#hall">Hall of Fame</a><a href="#negro">Negro Leagues</a><a href="#parks">Ballparks</a><a href="#yankees">Yankees</a><a href="#quiz">Quiz</a></nav>
+<main>
+<section id="eras"><h2>⚾ The Eras</h2><div class="rule"></div><p class="lead">Baseball keeps reinventing itself — dead balls, live balls, integration, expansion, free agency, steroids, analytics and the pitch clock. Same diamond, totally different game.</p>
+<div class="grid">
+<article class="card"><span class="year">1846–1900 • THE BEGINNING</span><h3>Knickerbockers to pros</h3><p>The New York Knickerbockers played under Alexander Cartwright’s rules in 1846. Cincinnati’s Red Stockings became the first openly professional team in 1869, and the National League launched in 1876.</p></article>
+<article class="card red"><span class="year">1901–1919 • DEAD-BALL ERA</span><h3>Pitchers ruled</h3><p>The American League arrived in 1901 and the first modern World Series followed in 1903. Low scores, bunts, stolen bases and spitballs defined the game.</p></article>
+<article class="card gold"><span class="year">1920–1941 • LIVE-BALL ERA</span><h3>Babe Ruth changed everything</h3><p>A livelier ball and Ruth’s swing made the home run king. Ruth hit 60 homers in 1927; the 1927 Yankees are still the standard for a superteam.</p></article>
+<article class="card"><span class="year">1942–1960 • INTEGRATION ERA</span><h3>Jackie Robinson breaks the line</h3><p>Jackie Robinson debuted for Brooklyn on April 15, 1947. Stars such as Willie Mays, Hank Aaron, Roberto Clemente and Ernie Banks transformed the sport.</p></article>
+<article class="card red"><span class="year">1961–1976 • EXPANSION ERA</span><h3>Coast to coast</h3><p>Expansion, divisional play in 1969 and the American League designated hitter in 1973 reshaped rosters. Bob Gibson’s 1.12 ERA in 1968 forced the mound lower.</p></article>
+<article class="card gold"><span class="year">1977–1993 • FREE AGENCY</span><h3>Players get paid</h3><p>Free agency, cable TV and closer specialization arrived. Rickey Henderson stole 130 bases in 1982; Cal Ripken Jr. kept showing up every day.</p></article>
+<article class="card"><span class="year">1994–2009 • POWER ERA</span><h3>Home runs everywhere</h3><p>After the 1994 strike, McGwire, Sosa and Bonds chased Ruth and Maris. Bonds hit 73 in 2001. The era brought huge crowds — and the steroid reckoning.</p></article>
+<article class="card red"><span class="year">2010–TODAY • ANALYTICS ERA</span><h3>Velocity, launch angle, clocks</h3><p>Statcast, defensive shifts, bullpen games and two-way Shohei Ohtani rewired strategy. The 2023 pitch clock sped games up; Milwaukee won its first title in 2026.</p></article>
+</div>
+<div class="grid" style="margin-top:16px">
+<figure><img src="assets/babe-ruth.jpg" alt="Babe Ruth circa 1920"><figcaption>Babe Ruth, circa 1920. Image via Wikimedia Commons.</figcaption></figure>
+<figure><img src="assets/jackie-robinson.jpg" alt="Jackie Robinson portrait"><figcaption>Jackie Robinson. National Portrait Gallery image via Wikimedia Commons.</figcaption></figure>
+<figure><img src="assets/fenway.jpg" alt="Fenway Park at night"><figcaption>Fenway Park at night. Image via Wikimedia Commons.</figcaption></figure>
+</div></section>
+
+<section id="search"><h2>🔎 Player & Team Search</h2><div class="rule"></div>
+<p class="lead">Search legends, modern stars and all 30 current teams. Tap any card for the story.</p>
+<div class="controls"><input id="q" type="search" placeholder="Try: Ruth, Jeter, Gibson, Yankees, Dodgers…" aria-label="Search players and teams">
+<select id="kind" aria-label="Filter type"><option value="all">Players + Teams</option><option value="Player">Players only</option><option value="Team">Teams only</option></select></div>
+<div id="detail" aria-live="polite"></div><p id="count" style="font-family:Arial;font-weight:700"></p><div class="grid" id="results"></div></section>
+
+<section id="leaders"><h2>📊 All-Time Leaders</h2><div class="rule"></div>
+<p class="lead">The mountain tops. Pick a category — some of these numbers look fake. They are not.</p>
+<div class="chips" id="leaderChips"></div><div class="card" id="leaderBox"></div>
+<div class="grid" style="margin-top:14px">
+<article class="card red"><div class="big">56</div><h3>Joe DiMaggio</h3><p>Consecutive games with a hit in 1941 — still the record everyone calls unbreakable.</p></article>
+<article class="card"><div class="big">2,632</div><h3>Cal Ripken Jr.</h3><p>Consecutive games played, breaking Lou Gehrig’s 2,130. The Iron Man streak.</p></article>
+<article class="card gold"><div class="big">.406</div><h3>Ted Williams</h3><p>His 1941 batting average. Nobody has hit .400 over a full major-league season since.</p></article>
+<article class="card red"><div class="big">7</div><h3>Nolan Ryan</h3><p>Career no-hitters. Sandy Koufax is next with four.</p></article>
+</div></section>
+
+<section id="series"><h2>🏆 World Series</h2><div class="rule"></div>
+<p class="lead">First played in 1903, skipped in 1904 and 1994, and contested 122 times through 2026. The American League leads 68–54.</p>
+<div class="controls"><input id="wsq" type="search" placeholder="Search a year or champion — try 1986, Cubs, 2026…" aria-label="Search World Series"></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Year</th><th>Champion</th><th>Beat</th><th>Why it mattered</th></tr></thead><tbody id="wsBody"></tbody></table></div>
+<h3 style="font-size:28px">Most championships</h3><div class="grid" id="titles"></div></section>
+
+<section id="hall"><h2>🏛️ Hall of Fame</h2><div class="rule"></div>
+<p class="lead">Cooperstown’s first class in 1936 was Ty Cobb, Babe Ruth, Honus Wagner, Christy Mathewson and Walter Johnson. Through the Class of 2026, there are <b>354 inductees</b>: 281 players, 40 executives/pioneers, 23 managers and 10 umpires.</p>
+<div class="grid">
+<article class="card"><span class="year">CLASS OF 2026</span><h3>Beltrán • Jones • Kent</h3><p>Carlos Beltrán, Andruw Jones and Jeff Kent were inducted July 26, 2026, before the largest gathering of living Hall of Famers yet.</p></article>
+<article class="card red"><span class="year">CLASS OF 2025</span><h3>Ichiro leads the way</h3><p>Dick Allen, Dave Parker, CC Sabathia, Ichiro Suzuki and Billy Wagner entered in 2025.</p></article>
+<article class="card gold"><span class="year">THE BUILDING</span><h3>Opened in 1939</h3><p>The museum in Cooperstown, New York, was dedicated June 12, 1939 — baseball’s small-town cathedral.</p></article>
+<article class="card"><span class="year">THE DEBATE</span><h3>Who is still outside?</h3><p>Pete Rose, Barry Bonds, Roger Clemens and others keep the argument alive every winter. The Hall is history — and controversy.</p></article>
+</div></section>
+
+<section id="negro"><h2>✊🏾 Negro Leagues</h2><div class="rule"></div>
+<p class="lead">Segregation forced Black players to build their own major leagues. In December 2020, MLB recognized seven Negro leagues from 1920–1948 as major leagues; in 2024 their statistics joined the official record. About 3,400 players received major-league status.</p>
+<div class="grid">
+<article class="card red"><h3>Josh Gibson</h3><p>His .372 career average and .466 mark in 1943 now stand as major-league records in the integrated record book.</p></article>
+<article class="card"><h3>Satchel Paige</h3><p>The legendary pitcher starred for decades before reaching Cleveland in 1948 at age 42 — and helped win a World Series.</p></article>
+<article class="card gold"><h3>Rube Foster</h3><p>“The father of Black baseball” founded the Negro National League in 1920.</p></article>
+<article class="card"><h3>Cool Papa Bell & Oscar Charleston</h3><p>Speed, power and defense at the highest level — stars whose fame was limited only by segregation, not talent.</p></article>
+<article class="card red"><h3>Effa Manley</h3><p>Co-owner of the Newark Eagles and the first woman inducted into the Baseball Hall of Fame, in 2006.</p></article>
+<article class="card gold"><h3>The seven leagues</h3><p>Negro National League I & II, Eastern Colored League, American Negro League, East–West League, Negro Southern League and Negro American League.</p></article>
+</div></section>
+
+<section id="parks"><h2>🏟️ Ballparks</h2><div class="rule"></div>
+<p class="lead">Fenway and Wrigley are living museums. Every other current park opened in 1962 or later.</p>
+<div class="grid" id="parkGrid"></div></section>
+
+<section id="yankees"><h2>🗽 Yankees History</h2><div class="rule"></div>
+<p class="lead">27 World Series titles. 41 pennants. No franchise in baseball is close — the Cardinals are second with 11 championships.</p>
+<div class="timeline">
+<article><span class="year">1903–1912</span><h3>Highlanders at Hilltop Park</h3><p>The franchise moved from Baltimore to New York and became the Yankees in 1913.</p></article>
+<article><span class="year">1920–1923</span><h3>Ruth arrives, the House opens</h3><p>Babe Ruth was purchased from Boston, Yankee Stadium opened in 1923, and the Yankees won their first title that fall.</p></article>
+<article><span class="year">1927</span><h3>Murderers’ Row</h3><p>Ruth’s 60 homers and Lou Gehrig’s 47 powered a 110-win team that swept Pittsburgh.</p></article>
+<article><span class="year">1936–1953</span><h3>DiMaggio, then five straight</h3><p>Joe DiMaggio bridged dynasties. Casey Stengel’s Yankees won five consecutive World Series from 1949–1953, still a record.</p></article>
+<article><span class="year">1956–1962</span><h3>Mantle, Maris & perfection</h3><p>Don Larsen threw the only World Series perfect game in 1956. Roger Maris hit 61 homers in 1961.</p></article>
+<article><span class="year">1977–1978</span><h3>Reggie & the Bronx Zoo</h3><p>Reggie Jackson’s three-homer Game 6 in 1977 and Bucky Dent’s 1978 playoff homer over Boston became Bronx folklore.</p></article>
+<article><span class="year">1996–2009</span><h3>The Core Four era</h3><p>Derek Jeter, Mariano Rivera, Andy Pettitte and Jorge Posada won five titles, closing the old Stadium in 2008 and opening the new one with a championship in 2009.</p></article>
+<article><span class="year">2017–TODAY</span><h3>Judge’s Yankees</h3><p>Aaron Judge hit an AL-record 62 homers in 2022. The Yankees returned to the World Series in 2024, losing to the Dodgers, and still chase title No. 28.</p></article>
+</div>
+<div class="grid">
+<article class="card"><div class="big">27</div><h3>Championships</h3><p>1923, 1927–28, 1932, 1936–39, 1941, 1943, 1947, 1949–53, 1956, 1958, 1961–62, 1977–78, 1996, 1998–2000, 2009.</p></article>
+<article class="card red"><div class="big">652</div><h3>Mariano Rivera saves</h3><p>The all-time saves record, built on one pitch: the cutter.</p></article>
+<article class="card gold"><div class="big">3,465</div><h3>Derek Jeter hits</h3><p>The most by any Yankee — and sixth in major-league history.</p></article>
+</div></section>
+
+<section><h2>🎲 Random Baseball Fact</h2><div class="rule"></div><div class="fact" id="fact">Tap the button. Baseball history is full of stuff that sounds made up.</div><p><button class="primary" id="factBtn">Give me a fact</button></p></section>
+
+<section id="quiz"><h2>🧠 Hall of Fame Quiz</h2><div class="rule"></div><div class="quiz"><p id="quizQ" style="font-size:22px;font-weight:700"></p><div id="quizA"></div><p id="quizScore" style="font-family:Arial;font-weight:700"></p></div></section>
+</main>
+<footer><div><b>The Diamond Archive</b> is an unofficial fan-made history site. It is not affiliated with or endorsed by Major League Baseball, the National Baseball Hall of Fame, the New York Yankees, or any team or league named here. Team and league names are used for historical identification only.<br><br>
+Photos: Wikimedia Commons (Babe Ruth circa 1920; Jackie Robinson, National Portrait Gallery; Fenway Park at night). Statistics and championship history compiled from public historical records; Negro leagues records reflect MLB’s 2020 major-league recognition and 2024 statistical integration. Records shown through the 2026 season.</div></footer>
+<script>
+const people=[
+["Babe Ruth","Player","1914–1935 • Red Sox/Yankees/Braves","714 HR • 2,214 RBI","The Sultan of Swat turned baseball into a home-run sport and built Yankee Stadium with his bat."],
+["Hank Aaron","Player","1954–1976 • Braves/Brewers","755 HR • 2,297 RBI","Hammerin’ Hank broke Ruth’s home-run record in 1974 and still owns the RBI crown."],
+["Barry Bonds","Player","1986–2007 • Pirates/Giants","762 HR • 73 in 2001","The career and single-season home-run king — and the center of the steroid-era Hall debate."],
+["Pete Rose","Player","1963–1986 • Reds/Phillies/Expos","4,256 hits","Charlie Hustle owns the hits record. Betting on baseball kept him out of Cooperstown."],
+["Jackie Robinson","Player","1947–1956 • Brooklyn Dodgers",".311 AVG • 1947 Rookie of the Year","Broke the modern color barrier on April 15, 1947, and changed America, not just baseball."],
+["Willie Mays","Player","1951–1973 • Giants/Mets","660 HR • 3,293 hits","The Say Hey Kid: power, speed, defense and The Catch in the 1954 World Series."],
+["Mickey Mantle","Player","1951–1968 • Yankees","536 HR • 7 titles","The Mick, switch-hitting center fielder of the 1950s Yankees dynasty."],
+["Ted Williams","Player","1939–1960 • Red Sox",".344 AVG • .406 in 1941","The Splendid Splinter, arguably the greatest pure hitter ever, lost prime years to military service."],
+["Joe DiMaggio","Player","1936–1951 • Yankees","56-game hit streak","The Yankee Clipper’s 1941 streak remains one of sports’ most famous records."],
+["Lou Gehrig","Player","1923–1939 • Yankees","2,130 straight games","The Iron Horse. ALS ended his career and his life; his farewell speech still echoes."],
+["Josh Gibson","Player","1930–1946 • Negro leagues",".372 career AVG","The Black Babe Ruth — now officially the career batting-average leader in the integrated record."],
+["Satchel Paige","Player","1926–1965 • Negro leagues/MLB","Legendary pitcher","A barnstorming legend who reached the majors at 42 and still got outs."],
+["Roberto Clemente","Player","1955–1972 • Pirates","3,000 hits","A right-field cannon and humanitarian who died delivering earthquake relief in 1972."],
+["Rickey Henderson","Player","1979–2003 • Athletics/Yankees +","1,406 SB • 2,295 runs","The greatest leadoff hitter ever. If Rickey got on first, he was already on second."],
+["Nolan Ryan","Player","1966–1993 • Mets/Angels/Astros/Rangers","5,714 K • 7 no-hitters","The Ryan Express threw heat for 27 seasons."],
+["Cy Young","Player","1890–1911 • Spiders/Red Sox +","511 wins","So dominant the award for best pitcher carries his name."],
+["Mariano Rivera","Player","1995–2013 • Yankees","652 saves","Enter Sandman. One cutter, 19 seasons, five rings, unanimous Hall of Famer."],
+["Derek Jeter","Player","1995–2014 • Yankees","3,465 hits • 5 titles","The Captain. The flip play, Mr. November, and 3,000 hits with a home run."],
+["Ichiro Suzuki","Player","2001–2019 • Mariners/Yankees/Marlins","3,089 MLB hits • 262 in 2004","A batting-title machine who proved Japanese stars could dominate MLB."],
+["Albert Pujols","Player","2001–2022 • Cardinals/Angels/Dodgers","703 HR • 2,218 RBI","The Machine joined the 700-homer club in his final season."],
+["Shohei Ohtani","Player","2018–today • Angels/Dodgers","Two-way superstar","Pitcher and slugger at an MVP level — the modern Babe Ruth comparison that actually fits."],
+["Aaron Judge","Player","2016–today • Yankees","62 HR in 2022","The Yankees captain set the American League single-season home-run record."],
+["Sandy Koufax","Player","1955–1966 • Dodgers","3 Cy Youngs • 4 no-hitters","A short, blazing peak: maybe the most dominant left arm ever."],
+["Bob Gibson","Player","1959–1975 • Cardinals","1.12 ERA in 1968","So untouchable in 1968 that baseball lowered the mound."],
+["Cal Ripken Jr.","Player","1981–2001 • Orioles","2,632 straight games","The Iron Man saved baseball’s soul after the 1994 strike."],
+["Ken Griffey Jr.","Player","1989–2010 • Mariners/Reds/White Sox","630 HR","The Kid. The sweetest swing of his generation, backward cap and all."],
+["Greg Maddux","Player","1986–2008 • Cubs/Braves/Padres/Dodgers","355 wins • 4 straight Cy Youngs","The Professor painted corners while everyone else chased velocity."],
+["Randy Johnson","Player","1988–2009 • Mariners/Diamondbacks +","4,875 strikeouts","The Big Unit: 6-foot-10, terrifying slider, one very unlucky bird."],
+["Mike Trout","Player","2011–today • Angels","3 MVPs","The best player of the 2010s, a five-tool center fielder in the Mantle/Mays line."],
+["Mookie Betts","Player","2014–today • Red Sox/Dodgers","MVP in both leagues","A champion in Boston and Los Angeles, elite at everything."]];
+const teams=[["New York Yankees",27,"1923–2009"],["St. Louis Cardinals",11,"1926–2011"],["Boston Red Sox",9,"1903–2018"],["Athletics",9,"1910–1989"],["Los Angeles Dodgers",9,"1955–2025"],["San Francisco Giants",8,"1905–2014"],["Pittsburgh Pirates",5,"1909–1979"],["Cincinnati Reds",5,"1919–1990"],["Detroit Tigers",4,"1935–1984"],["Atlanta Braves",4,"1914–2021"],["Chicago Cubs",3,"1907–2016"],["Baltimore Orioles",3,"1966–1983"],["Chicago White Sox",3,"1906–2005"],["Minnesota Twins",3,"1924–1991"],["Cleveland Guardians",2,"1920–1948"],["Philadelphia Phillies",2,"1980–2008"],["New York Mets",2,"1969–1986"],["Kansas City Royals",2,"1985–2015"],["Miami Marlins",2,"1997–2003"],["Toronto Blue Jays",2,"1992–1993"],["Houston Astros",2,"2017–2022"],["Los Angeles Angels",1,"2002"],["Arizona Diamondbacks",1,"2001"],["Washington Nationals",1,"2019"],["Texas Rangers",1,"2023"],["Milwaukee Brewers",1,"2026"],["Colorado Rockies",0,"No title yet"],["Tampa Bay Rays",0,"No title yet"],["Seattle Mariners",0,"No title yet"],["San Diego Padres",0,"No title yet"]];
+const data=[...people.map(p=>({name:p[0],kind:"Player",sub:p[2],stat:p[3],note:p[4]})),...teams.map(t=>({name:t[0],kind:"Team",sub:"World Series championships",stat:t[1]+" title"+(t[1]===1?"":"s"),note:"Championship years: "+t[2]+"."}))];
+const q=document.getElementById('q'),kind=document.getElementById('kind'),results=document.getElementById('results'),detail=document.getElementById('detail'),count=document.getElementById('count');
+function renderSearch(){const s=q.value.trim().toLowerCase();const list=data.filter(d=>(kind.value==='all'||d.kind===kind.value)&&(!s||(d.name+' '+d.sub+' '+d.stat+' '+d.note).toLowerCase().includes(s)));
+count.textContent=list.length+' result'+(list.length===1?'':'s');
+results.innerHTML=list.length?list.map((d,i)=>`<button class="card result ${d.kind==='Team'?'red':''}" data-name="${d.name}"><span class="tag">${d.kind}</span><h3>${d.name}</h3><p><b>${d.stat}</b><br>${d.sub}</p></button>`).join(''):'<article class="card"><h3>No match</h3><p>Try a last name, a team city, or clear the search.</p></article>';
+results.querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=data.find(x=>x.name===b.dataset.name);detail.style.display='block';detail.innerHTML=`<span class="tag">${d.kind}</span><h3>${d.name}</h3><p><b>${d.stat}</b> • ${d.sub}</p><p>${d.note}</p>`;detail.scrollIntoView({behavior:'smooth',block:'nearest'});});}
+q.oninput=renderSearch;kind.onchange=renderSearch;renderSearch();
+const leaders={"Home Runs":[["Barry Bonds",762],["Hank Aaron",755],["Babe Ruth",714],["Albert Pujols",703],["Alex Rodriguez",696]],
+"Hits":[["Pete Rose",4256],["Ty Cobb",4189],["Hank Aaron",3771],["Stan Musial",3630],["Tris Speaker",3514]],
+"RBI":[["Hank Aaron",2297],["Albert Pujols",2218],["Babe Ruth",2214],["Alex Rodriguez",2086],["Barry Bonds",1996]],
+"Stolen Bases":[["Rickey Henderson",1406],["Lou Brock",938],["Ty Cobb",897],["Tim Raines",808],["Eddie Collins",741]],
+"Pitching Wins":[["Cy Young",511],["Walter Johnson",417],["Grover Alexander",373],["Christy Mathewson",373],["Warren Spahn",363]],
+"Strikeouts":[["Nolan Ryan",5714],["Randy Johnson",4875],["Roger Clemens",4672],["Steve Carlton",4136],["Bert Blyleven",3701]],
+"Saves":[["Mariano Rivera",652],["Trevor Hoffman",601],["Lee Smith",478],["John Franco",424],["Billy Wagner",422]],
+"Batting Avg.":[["Josh Gibson",.372],["Ty Cobb",.366],["Rogers Hornsby",.358],["Shoeless Joe Jackson",.356],["Lefty O'Doul",.349]]};
+const chips=document.getElementById('leaderChips'),box=document.getElementById('leaderBox');
+function showLeader(name){chips.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.textContent===name));const rows=leaders[name],max=rows[0][1];
+box.innerHTML='<h3 style="font-size:30px;margin-top:0">'+name+'</h3>'+rows.map((r,i)=>`<div class="bar-row"><b>${i+1}</b><div>${r[0]}<div class="bar"><i style="width:${Math.max(8,r[1]/max*100)}%"></i></div></div><b style="text-align:right">${typeof r[1]==='number'&&r[1]<1?r[1].toFixed(3).replace('0',''):r[1].toLocaleString()}</b></div>`).join('');}
+Object.keys(leaders).forEach((n,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.onclick=()=>showLeader(n);chips.appendChild(b);if(!i)showLeader(n);});
+const ws=[[1903,"Boston Americans","Pittsburgh Pirates","The first modern World Series."],[1919,"Cincinnati Reds","Chicago White Sox","The Black Sox scandal shadowed the Series."],[1927,"New York Yankees","Pittsburgh Pirates","Murderers’ Row swept."],[1947,"New York Yankees","Brooklyn Dodgers","Jackie Robinson’s first World Series."],[1955,"Brooklyn Dodgers","New York Yankees","“Next year” finally came for Brooklyn."],[1960,"Pittsburgh Pirates","New York Yankees","Bill Mazeroski’s Game 7 walk-off homer."],[1969,"New York Mets","Baltimore Orioles","The Miracle Mets."],[1975,"Cincinnati Reds","Boston Red Sox","Carlton Fisk’s Game 6 homer; Reds won Game 7."],[1986,"New York Mets","Boston Red Sox","Game 6, the Buckner play, Mets in seven."],[1988,"Los Angeles Dodgers","Oakland Athletics","Kirk Gibson’s limping walk-off homer."],[1991,"Minnesota Twins","Atlanta Braves","Jack Morris threw 10 shutout innings in Game 7."],[2001,"Arizona Diamondbacks","New York Yankees","Luis Gonzalez blooped home the winner in Game 7."],[2004,"Boston Red Sox","St. Louis Cardinals","Boston ended an 86-year curse."],[2011,"St. Louis Cardinals","Texas Rangers","Down to their last strike — twice — in Game 6."],[2016,"Chicago Cubs","Cleveland Indians","108 years ended in a Game 7 classic."],[2017,"Houston Astros","Los Angeles Dodgers","A seven-game slugfest, later stained by sign-stealing."],[2019,"Washington Nationals","Houston Astros","The road team won every game."],[2020,"Los Angeles Dodgers","Tampa Bay Rays","A pandemic-season title in a neutral-site bubble."],[2023,"Texas Rangers","Arizona Diamondbacks","Texas won its first championship."],[2024,"Los Angeles Dodgers","New York Yankees","Dodgers took the coast-to-coast clash in five."],[2025,"Los Angeles Dodgers","Toronto Blue Jays","Game 7 went 11 innings; first repeat champion in 25 years."],[2026,"Milwaukee Brewers","Tampa Bay Rays","Milwaukee’s first title, in five games. William Contreras was MVP."]];
+const wsq=document.getElementById('wsq'),wsBody=document.getElementById('wsBody');
+function renderWS(){const s=wsq.value.toLowerCase();const rows=ws.filter(r=>r.join(' ').toLowerCase().includes(s));wsBody.innerHTML=rows.length?rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join(''):'<tr><td colspan="4">No match in the featured list. Try 2016, Mets, or 2026.</td></tr>';}
+wsq.oninput=renderWS;renderWS();
+document.getElementById('titles').innerHTML=teams.slice().sort((a,b)=>b[1]-a[1]).slice(0,8).map(t=>`<article class="card"><div class="big">${t[1]}</div><h3>${t[0]}</h3><p>${t[2]}</p></article>`).join('');
+const parks=[["Fenway Park","Boston • 1912","The Green Monster, Pesky’s Pole and the oldest park in the majors."],["Wrigley Field","Chicago • 1914","Ivy walls, rooftop seats and the Friendly Confines."],["Dodger Stadium","Los Angeles • 1962","The third-oldest park, carved into Chavez Ravine."],["Angel Stadium","Anaheim • 1966","The Big A still watches over the parking lot."],["Kauffman Stadium","Kansas City • 1973","Fountains beyond the outfield — the “Water Spectacular.”"],["Rogers Centre","Toronto • 1989","Baseball’s first fully retractable roof."],["Oriole Park at Camden Yards","Baltimore • 1992","The retro ballpark that changed stadium design forever."],["Yankee Stadium","Bronx • 2009","The new House across from the old one, with Monument Park inside."],["Ebbets Field","Brooklyn • 1913–1957","Home of Jackie Robinson’s Dodgers. Gone, never forgotten."],["Polo Grounds","New York • 1890–1963","Willie Mays made The Catch here in 1954."],["Forbes Field","Pittsburgh • 1909–1970","Mazeroski’s 1960 homer cleared its left-field wall."],["Tiger Stadium","Detroit • 1912–1999","The Corner at Michigan and Trumbull."]];
+document.getElementById('parkGrid').innerHTML=parks.map((p,i)=>`<article class="card ${i%3===1?'red':i%3===2?'gold':''}"><span class="year">${p[1]}</span><h3>${p[0]}</h3><p>${p[2]}</p></article>`).join('');
+const facts=["Babe Ruth out-homered every other American League team by himself in 1920.","Satchel Paige pitched in the majors at age 59 for Kansas City in 1965.","The 1927 Yankees’ Murderers’ Row is still the nickname every superteam gets compared to.","Jackie Robinson stole home 19 times in his major-league career.","Nolan Ryan threw his seventh no-hitter at age 44.","Fenway Park opened the same week the Titanic sank in April 1912.","Mariano Rivera allowed only 11 earned runs in 141 postseason innings.","Josh Gibson’s .466 average in 1943 is the highest single-season mark in the integrated major-league record.","The Cubs’ 108-year title drought ended in a Game 7 that went to extra innings after a rain delay.","Rickey Henderson has more stolen bases than the next two players’ totals would suggest is humanly reasonable: 1,406.","Don Larsen’s 1956 World Series perfect game is still the only one in Series history.","Milwaukee’s 2026 championship was the franchise’s first, in its 58th season."];
+let fi=0;document.getElementById('factBtn').onclick=()=>{document.getElementById('fact').textContent=facts[fi++%facts.length];};
+const quiz=[["Who owns the career home-run record?",["Hank Aaron","Barry Bonds","Babe Ruth"],1],["Which team has the most World Series titles?",["Cardinals","Dodgers","Yankees"],2],["Who broke the modern color barrier in 1947?",["Satchel Paige","Jackie Robinson","Larry Doby"],1],["What is the oldest current MLB ballpark?",["Wrigley Field","Fenway Park","Dodger Stadium"],1],["Who won the 2026 World Series?",["Milwaukee Brewers","Tampa Bay Rays","Los Angeles Dodgers"],0]];
+let qi=0,score=0;const qq=document.getElementById('quizQ'),qa=document.getElementById('quizA'),qs=document.getElementById('quizScore');
+function showQuiz(){if(qi>=quiz.length){qq.textContent='Final score: '+score+' / '+quiz.length+(score===5?' — Cooperstown material. 🏆':' — run it back, skipper.');qa.innerHTML='<button onclick="qi=0;score=0;showQuiz()">Play again</button>';qs.textContent='';return;}
+qq.textContent=(qi+1)+'. '+quiz[qi][0];qs.textContent='Score: '+score;qa.innerHTML='';quiz[qi][1].forEach((a,i)=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>{const right=i===quiz[qi][2];b.className=right?'correct':'wrong';if(right)score++;qa.querySelectorAll('button').forEach(x=>x.disabled=true);setTimeout(()=>{qi++;showQuiz();},850);};qa.appendChild(b);});}
+showQuiz();
+</script></body></html>
