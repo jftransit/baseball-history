@@ -123,7 +123,13 @@ footer b{color:#fff;letter-spacing:.14em;text-transform:uppercase}
 #modal .x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#ffffff14;color:#fff;font-size:20px;cursor:pointer}
 #modal .go{display:inline-block;margin-top:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:900;padding:13px 20px;border-radius:999px}
 @media(max-width:860px){.front{grid-template-columns:1fr}.collage{min-height:470px}.collage figure img{height:250px}}
-</style></head><body>
+
+#progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--red),var(--gold));width:0;z-index:70}
+#topBtn{position:fixed;right:16px;bottom:16px;z-index:65;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(10,23,54,.92);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 14px 34px #000a;display:none}
+nav a.active{background:var(--red);color:#fff}
+.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+kbd{background:#ffffff1c;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-family:inherit}
+</style></head><body><div id="progress"></div>
 <header class="hero">
 <img class="hero-bg" src="assets/fenway.jpg" alt="Fenway Park at night">
 <div class="hero-shade"></div>
@@ -137,7 +143,7 @@ footer b{color:#fff;letter-spacing:.14em;text-transform:uppercase}
 <a href="#hall"><b>354</b><span>Hall of Famers →</span></a><a href="#leaders"><b>762</b><span>Career home runs →</span></a><a href="#leaders"><b>4,256</b><span>Career hits →</span></a>
 </div></div></header>
 <div class="ticker" aria-hidden="true"><div>762 home runs &nbsp;•&nbsp; 4,256 hits &nbsp;•&nbsp; 56-game hit streak &nbsp;•&nbsp; 511 wins &nbsp;•&nbsp; 1,406 stolen bases &nbsp;•&nbsp; 652 saves &nbsp;•&nbsp; 27 Yankees titles &nbsp;•&nbsp; 762 home runs &nbsp;•&nbsp; 4,256 hits &nbsp;•&nbsp; 56-game hit streak &nbsp;•&nbsp; 511 wins &nbsp;•&nbsp; 1,406 stolen bases &nbsp;•&nbsp; 652 saves &nbsp;•&nbsp; 27 Yankees titles &nbsp;•&nbsp; </div></div>
-<nav aria-label="Sections"><a href="#eras">Eras</a><a href="#search">Player & Team Search</a><a href="#leaders">Stats Leaders</a><a href="#series">World Series</a><a href="#hall">Hall of Fame</a><a href="#negro">Negro Leagues</a><a href="#parks">Ballparks</a><a href="#yankees">Yankees</a><a href="#quiz">Quiz</a></nav>
+<nav aria-label="Sections"><a href="#eras">Eras</a><a href="#search">Player & Team Search</a><a href="#leaders">Stats Leaders</a><a href="#series">World Series</a><a href="#hall">Hall of Fame</a><a href="#negro">Negro Leagues</a><a href="#parks">Ballparks</a><a href="#yankees">Yankees</a><a href="#sources">Sources</a><a href="#quiz">Quiz</a></nav>
 <main>
 <section style="padding-top:34px">
 <div class="eyebrow">Front Page — Tap Everything</div>
@@ -252,10 +258,19 @@ footer b{color:#fff;letter-spacing:.14em;text-transform:uppercase}
 <article class="card gold"><div class="big">3,465</div><h3>Derek Jeter hits</h3><p>The most by any Yankee — and sixth in major-league history.</p></article>
 </div></section>
 
+
+<section id="sources"><div class="eyebrow">For the Historians</div><h2>Sources &amp; Method</h2><div class="rule"></div>
+<p class="lead">Built to hold up in a real baseball argument. Records reflect the integrated major-league record book — including the seven Negro leagues (1920–1948) recognized as major leagues in 2020, with statistics integrated in 2024. Totals run through the 2026 season.</p>
+<div class="sources">
+<article class="card"><span class="year">RECORD BOOK</span><h3>How to read the numbers</h3><p>Career leaders use official major-league totals. Batting-average leaders need a real career sample — that is why Josh Gibson's .372 sits above Ty Cobb's .366. Tap any leader row for the player's card.</p></article>
+<article class="card red"><span class="year">NEGRO LEAGUES</span><h3>Why the record changed</h3><p>Segregation split the record book for a century. Researchers rebuilt Negro leagues statistics from box scores and newspapers; MLB recognized the leagues in 2020 and merged the stats in 2024. Some games are still missing — the numbers are a floor, not a ceiling.</p></article>
+<article class="card gold"><span class="year">PHOTOGRAPHS</span><h3>Every pic credited</h3><p>All photographs come from Wikimedia Commons / public collections and are credited in the footer — Ruth, Robinson, Cobb, Wagner, Gehrig, Johnson, Paige, Fenway and Wrigley. No pirated images, no fake AI faces.</p></article>
+<article class="card"><span class="year">NAVIGATION</span><h3>Find anything fast</h3><p>Use the sticky menu up top, tap any card, row, photo or headline, or press <kbd>/</kbd> anywhere to jump straight to player &amp; team search. The red bar at the very top shows how deep into the archive you are.</p></article>
+</div></section>
 <section><div class="eyebrow">09 — From the Vault</div><h2>Random Fact</h2><div class="rule"></div><div class="fact" id="fact">Tap the button. Baseball history is full of stuff that sounds made up.</div><p><button class="primary" id="factBtn">Give me a fact</button></p></section>
 
 <section id="quiz"><div class="eyebrow">10 — Test Yourself</div><h2>Hall of Fame Quiz</h2><div class="rule"></div><div class="quiz"><p id="quizQ" style="font-size:22px;font-weight:700"></p><div id="quizA"></div><p id="quizScore" style="font-family:Arial;font-weight:700"></p></div></section>
-</main>
+</main><button id="topBtn" aria-label="Back to top">↑</button>
 <div id="modal" role="dialog" aria-modal="true"><div class="sheet"><button class="x" id="modalX" aria-label="Close">×</button><div id="modalBody"></div></div></div>
 
 <footer><div><b>The Diamond Archive</b> is an unofficial fan-made history site. It is not affiliated with or endorsed by Major League Baseball, the National Baseball Hall of Fame, the New York Yankees, or any team or league named here. Team and league names are used for historical identification only.<br><br>
@@ -393,4 +408,14 @@ document.getElementById('leaderBox').addEventListener('click',e=>{const row=e.ta
 document.getElementById('wsBody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr||tr.cells.length<4)return;
  openModal(`<span class="tag">${tr.cells[0].innerText} World Series</span><h3>${tr.cells[1].innerText}</h3><p>Beat: <b>${tr.cells[2].innerText}</b></p><p>${tr.cells[3].innerText}</p>`);});
 
+
+// navigation polish
+const prog=document.getElementById('progress'),topBtn=document.getElementById('topBtn');
+addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-innerHeight;
+prog.style.width=(max>0?scrollY/max*100:0)+'%';topBtn.style.display=scrollY>700?'block':'none';},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();document.getElementById('search').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('q').focus(),450);}});
+const navLinks=[...document.querySelectorAll('nav a')];
+const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-35% 0px -55% 0px'});
+document.querySelectorAll('main section[id]').forEach(sec=>spy.observe(sec));
 </script></body></html>
