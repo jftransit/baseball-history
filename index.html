@@ -86,6 +86,43 @@ footer div{max-width:1100px;margin:auto}
 footer b{color:#fff;letter-spacing:.14em;text-transform:uppercase}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.stats div:last-child{grid-column:span 2}.hero-in{padding:52px 18px 36px}figure img{height:280px}}
 @media(max-width:640px){.bar-row{grid-template-columns:26px 1fr 64px;font-size:14px}th,td{padding:11px 9px;font-size:14px}main{padding-inline:13px}section{padding-top:42px}}
+
+/* fan hub upgrade */
+.stats a{background:rgba(8,16,38,.78);padding:18px 16px;text-decoration:none;display:block;transition:background .15s}
+.stats a:hover{background:rgba(225,29,63,.35)}
+.front{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:34px}
+.wire{background:linear-gradient(160deg,#101f42,#0a1736);border:1px solid var(--line);border-radius:22px;padding:22px}
+.wire h3{margin:0 0 4px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.wire a{display:block;padding:14px 4px;border-bottom:1px solid var(--line);color:#fff;text-decoration:none}
+.wire a:last-child{border-bottom:0}
+.wire a:hover .hl{color:var(--gold)}
+.wire .hl{font-size:20px;font-weight:800;line-height:1.25;display:block}
+.wire .sub{color:var(--muted);font-size:14px;line-height:1.45;display:block;margin-top:3px}
+.wire .when{color:var(--red);font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.collage{position:relative;min-height:520px}
+.collage figure{position:absolute;width:56%;cursor:pointer;box-shadow:0 24px 50px #000a;transition:transform .2s ease,z-index 0s}
+.collage figure img{height:300px}
+.collage figure:hover{transform:rotate(0deg) scale(1.04)!important;z-index:9}
+.collage .c1{left:0;top:0;transform:rotate(-4deg);z-index:2}
+.collage .c2{right:0;top:26px;transform:rotate(3deg);z-index:3}
+.collage .c3{left:6%;bottom:0;transform:rotate(2.5deg);z-index:4}
+.collage .c4{right:4%;bottom:22px;transform:rotate(-3deg);z-index:5}
+.collage .badge{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-6deg);z-index:8;background:var(--red);color:#fff;font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12px;padding:12px 18px;border-radius:999px;box-shadow:0 16px 36px #0009;pointer-events:none;text-align:center}
+.trending{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.trending button{background:#ffffff0d;border:1px solid var(--line);color:#fff;border-radius:999px;padding:10px 15px;font-weight:800;cursor:pointer}
+.trending button:hover{background:var(--red);border-color:var(--red)}
+.card,.timeline article,tr[data-click]{cursor:pointer}
+.card .tap{position:absolute;right:14px;bottom:12px;font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;opacity:.85}
+.bar-row{cursor:pointer;border-radius:12px;padding:6px}
+.bar-row:hover{background:#ffffff0a}
+#modal{display:none;position:fixed;inset:0;z-index:60;background:rgba(3,7,20,.82);backdrop-filter:blur(8px);padding:18px;overflow:auto}
+#modal .sheet{max-width:680px;margin:6vh auto;background:linear-gradient(160deg,#14275c,#0a1736);border:1px solid #f2b33d66;border-radius:26px;padding:30px;position:relative;box-shadow:0 40px 90px #000c}
+#modal h3{font-size:clamp(30px,6vw,46px);margin:8px 0;line-height:1.02}
+#modal p{color:#dbe4ff;font-size:18px;line-height:1.6}
+#modal img{width:100%;max-height:380px;object-fit:cover;object-position:center 20%;border-radius:18px;margin-bottom:16px}
+#modal .x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#ffffff14;color:#fff;font-size:20px;cursor:pointer}
+#modal .go{display:inline-block;margin-top:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:900;padding:13px 20px;border-radius:999px}
+@media(max-width:860px){.front{grid-template-columns:1fr}.collage{min-height:470px}.collage figure img{height:250px}}
 </style></head><body>
 <header class="hero">
 <img class="hero-bg" src="assets/fenway.jpg" alt="Fenway Park at night">
@@ -96,12 +133,44 @@ footer b{color:#fff;letter-spacing:.14em;text-transform:uppercase}
 <p>Baseball history without the boring parts: the eras, impossible records, World Series drama, Cooperstown, the Negro leagues, legendary ballparks — and a whole wing for the Yankees.</p>
 <div class="hero-cta"><a href="#search">Search a legend</a><a class="ghost" href="#yankees">Enter the Yankees wing</a></div>
 <div class="stats">
-<div><b>122</b><span>World Series thru 2026</span></div><div><b>27</b><span>Yankees titles</span></div>
-<div><b>354</b><span>Hall of Famers</span></div><div><b>762</b><span>Career home runs</span></div><div><b>4,256</b><span>Career hits</span></div>
+<a href="#series"><b>122</b><span>World Series thru 2026 →</span></a><a href="#yankees"><b>27</b><span>Yankees titles →</span></a>
+<a href="#hall"><b>354</b><span>Hall of Famers →</span></a><a href="#leaders"><b>762</b><span>Career home runs →</span></a><a href="#leaders"><b>4,256</b><span>Career hits →</span></a>
 </div></div></header>
 <div class="ticker" aria-hidden="true"><div>762 home runs &nbsp;•&nbsp; 4,256 hits &nbsp;•&nbsp; 56-game hit streak &nbsp;•&nbsp; 511 wins &nbsp;•&nbsp; 1,406 stolen bases &nbsp;•&nbsp; 652 saves &nbsp;•&nbsp; 27 Yankees titles &nbsp;•&nbsp; 762 home runs &nbsp;•&nbsp; 4,256 hits &nbsp;•&nbsp; 56-game hit streak &nbsp;•&nbsp; 511 wins &nbsp;•&nbsp; 1,406 stolen bases &nbsp;•&nbsp; 652 saves &nbsp;•&nbsp; 27 Yankees titles &nbsp;•&nbsp; </div></div>
 <nav aria-label="Sections"><a href="#eras">Eras</a><a href="#search">Player & Team Search</a><a href="#leaders">Stats Leaders</a><a href="#series">World Series</a><a href="#hall">Hall of Fame</a><a href="#negro">Negro Leagues</a><a href="#parks">Ballparks</a><a href="#yankees">Yankees</a><a href="#quiz">Quiz</a></nav>
 <main>
+<section style="padding-top:34px">
+<div class="eyebrow">Front Page — Tap Everything</div>
+<h2 style="font-size:clamp(32px,5.5vw,52px)">Today in the Archive</h2>
+<div class="front">
+<div class="wire">
+<h3>The Archive Wire</h3>
+<a href="#series"><span class="when">Latest October</span><span class="hl">Brewers finally win one: Milwaukee takes 2026 in five</span><span class="sub">First title in franchise history, William Contreras MVP. Tap for the full World Series explorer.</span></a>
+<a href="#leaders"><span class="when">Record Watch</span><span class="hl">762, 4,256, 511: the numbers nobody is touching</span><span class="sub">Bonds, Rose and Cy Young still sit on mountains. See every all-time leaderboard.</span></a>
+<a href="#negro"><span class="when">History Corrected</span><span class="hl">Josh Gibson is the batting-average king: .372</span><span class="sub">Negro leagues stats joined the official record. The full story inside.</span></a>
+<a href="#yankees"><span class="when">Bronx Beat</span><span class="hl">27 rings and counting: inside the Yankees wing</span><span class="sub">Ruth to Judge, Murderers' Row to the Core Four.</span></a>
+<a href="#hall"><span class="when">Cooperstown</span><span class="hl">Class of 2026: Beltrán, Jones, Kent get their plaques</span><span class="sub">354 legends and counting. Who is still waiting outside?</span></a>
+<a href="#quiz"><span class="when">Fan Test</span><span class="hl">Think you know ball? Five questions. No cheating.</span><span class="sub">Take the Hall of Fame quiz and prove it.</span></a>
+<div class="trending">
+<button data-go="Babe Ruth">Babe Ruth</button><button data-go="Jackie Robinson">Jackie Robinson</button><button data-go="Derek Jeter">Jeter</button><button data-go="Shohei Ohtani">Ohtani</button><button data-go="New York Yankees">Yankees</button><button data-go="Josh Gibson">Josh Gibson</button><button data-go="Mariano Rivera">Rivera</button>
+</div>
+</div>
+<div class="collage" aria-label="Legend photo collage">
+<figure class="c1" data-player="Babe Ruth"><img src="assets/babe-ruth.jpg" alt="Babe Ruth circa 1920"><figcaption>Babe Ruth — tap him</figcaption></figure>
+<figure class="c2" data-player="Jackie Robinson"><img src="assets/jackie-robinson.jpg" alt="Jackie Robinson"><figcaption>Jackie Robinson — tap him</figcaption></figure>
+<figure class="c3" data-player="Lou Gehrig"><img src="assets/lou-gehrig.jpg" alt="Lou Gehrig 1923"><figcaption>Lou Gehrig — tap him</figcaption></figure>
+<figure class="c4" data-player="Satchel Paige"><img src="assets/satchel-paige.jpg" alt="Satchel Paige"><figcaption>Satchel Paige — tap him</figcaption></figure>
+<div class="badge">Tap a legend</div>
+</div>
+</div>
+<div class="grid" style="margin-top:18px">
+<figure data-player="Ty Cobb" style="cursor:pointer"><img src="assets/ty-cobb.jpg" alt="Ty Cobb circa 1918"><figcaption>Ty Cobb, c.1918 — .366 lifetime. Tap for his card.</figcaption></figure>
+<figure data-player="Honus Wagner" style="cursor:pointer"><img src="assets/honus-wagner.jpg" alt="Honus Wagner circa 1910"><figcaption>Honus Wagner, c.1910 — the Flying Dutchman.</figcaption></figure>
+<figure data-player="Cy Young" style="cursor:pointer"><img src="assets/walter-johnson.jpg" alt="Walter Johnson 1924"><figcaption>Walter Johnson, 1924 — 417 wins, 110 shutouts.</figcaption></figure>
+<figure style="cursor:pointer" onclick="document.getElementById('parks').scrollIntoView({behavior:'smooth'})"><img src="assets/wrigley.jpg" alt="Wrigley Field"><figcaption>Wrigley Field — tap for ballparks.</figcaption></figure>
+</div>
+</section>
+
 <section id="eras"><div class="eyebrow">01 — Timeline</div><h2>The Eras</h2><div class="rule"></div><p class="lead">Baseball keeps reinventing itself — dead balls, live balls, integration, expansion, free agency, steroids, analytics and the pitch clock. Same diamond, totally different game.</p>
 <div class="grid">
 <article class="card"><span class="year">1846–1900 • THE BEGINNING</span><h3>Knickerbockers to pros</h3><p>The New York Knickerbockers played under Alexander Cartwright’s rules in 1846. Cincinnati’s Red Stockings became the first openly professional team in 1869, and the National League launched in 1876.</p></article>
@@ -187,8 +256,10 @@ footer b{color:#fff;letter-spacing:.14em;text-transform:uppercase}
 
 <section id="quiz"><div class="eyebrow">10 — Test Yourself</div><h2>Hall of Fame Quiz</h2><div class="rule"></div><div class="quiz"><p id="quizQ" style="font-size:22px;font-weight:700"></p><div id="quizA"></div><p id="quizScore" style="font-family:Arial;font-weight:700"></p></div></section>
 </main>
+<div id="modal" role="dialog" aria-modal="true"><div class="sheet"><button class="x" id="modalX" aria-label="Close">×</button><div id="modalBody"></div></div></div>
+
 <footer><div><b>The Diamond Archive</b> is an unofficial fan-made history site. It is not affiliated with or endorsed by Major League Baseball, the National Baseball Hall of Fame, the New York Yankees, or any team or league named here. Team and league names are used for historical identification only.<br><br>
-Photos: Wikimedia Commons (Babe Ruth circa 1920; Jackie Robinson, National Portrait Gallery; Fenway Park at night). Statistics and championship history compiled from public historical records; Negro leagues records reflect MLB’s 2020 major-league recognition and 2024 statistical integration. Records shown through the 2026 season.</div></footer>
+Photos: Wikimedia Commons (Babe Ruth c.1920; Jackie Robinson, National Portrait Gallery; Fenway Park at night; Ty Cobb c.1918; Honus Wagner c.1910; Lou Gehrig 1923; Walter Johnson 1924; Satchel Paige; Wrigley Field). Statistics and championship history compiled from public historical records; Negro leagues records reflect MLB’s 2020 major-league recognition and 2024 statistical integration. Records shown through the 2026 season.</div></footer>
 <script>
 const people=[
 ["Babe Ruth","Player","1914–1935 • Red Sox/Yankees/Braves","714 HR • 2,214 RBI","The Sultan of Swat turned baseball into a home-run sport and built Yankee Stadium with his bat."],
@@ -220,6 +291,9 @@ const people=[
 ["Greg Maddux","Player","1986–2008 • Cubs/Braves/Padres/Dodgers","355 wins • 4 straight Cy Youngs","The Professor painted corners while everyone else chased velocity."],
 ["Randy Johnson","Player","1988–2009 • Mariners/Diamondbacks +","4,875 strikeouts","The Big Unit: 6-foot-10, terrifying slider, one very unlucky bird."],
 ["Mike Trout","Player","2011–today • Angels","3 MVPs","The best player of the 2010s, a five-tool center fielder in the Mantle/Mays line."],
+["Ty Cobb","Player","1905–1928 • Tigers/Athletics","4,189 hits • .366 AVG","The Georgia Peach: ferocious, brilliant, and still second only to Pete Rose in hits."],
+["Honus Wagner","Player","1897–1917 • Colonels/Pirates","3,420 hits • 8 batting titles","The Flying Dutchman, the greatest shortstop of the dead-ball era — and the most famous baseball card on Earth."],
+["Walter Johnson","Player","1907–1927 • Washington Senators","417 wins • 110 shutouts","The Big Train. Hitters said his fastball hissed."],
 ["Mookie Betts","Player","2014–today • Red Sox/Dodgers","MVP in both leagues","A champion in Boston and Los Angeles, elite at everything."]];
 const teams=[["New York Yankees",27,"1923–2009"],["St. Louis Cardinals",11,"1926–2011"],["Boston Red Sox",9,"1903–2018"],["Athletics",9,"1910–1989"],["Los Angeles Dodgers",9,"1955–2025"],["San Francisco Giants",8,"1905–2014"],["Pittsburgh Pirates",5,"1909–1979"],["Cincinnati Reds",5,"1919–1990"],["Detroit Tigers",4,"1935–1984"],["Atlanta Braves",4,"1914–2021"],["Chicago Cubs",3,"1907–2016"],["Baltimore Orioles",3,"1966–1983"],["Chicago White Sox",3,"1906–2005"],["Minnesota Twins",3,"1924–1991"],["Cleveland Guardians",2,"1920–1948"],["Philadelphia Phillies",2,"1980–2008"],["New York Mets",2,"1969–1986"],["Kansas City Royals",2,"1985–2015"],["Miami Marlins",2,"1997–2003"],["Toronto Blue Jays",2,"1992–1993"],["Houston Astros",2,"2017–2022"],["Los Angeles Angels",1,"2002"],["Arizona Diamondbacks",1,"2001"],["Washington Nationals",1,"2019"],["Texas Rangers",1,"2023"],["Milwaukee Brewers",1,"2026"],["Colorado Rockies",0,"No title yet"],["Tampa Bay Rays",0,"No title yet"],["Seattle Mariners",0,"No title yet"],["San Diego Padres",0,"No title yet"]];
 const data=[...people.map(p=>({name:p[0],kind:"Player",sub:p[2],stat:p[3],note:p[4]})),...teams.map(t=>({name:t[0],kind:"Team",sub:"World Series championships",stat:t[1]+" title"+(t[1]===1?"":"s"),note:"Championship years: "+t[2]+"."}))];
@@ -253,6 +327,70 @@ let fi=0;document.getElementById('factBtn').onclick=()=>{document.getElementById
 const quiz=[["Who owns the career home-run record?",["Hank Aaron","Barry Bonds","Babe Ruth"],1],["Which team has the most World Series titles?",["Cardinals","Dodgers","Yankees"],2],["Who broke the modern color barrier in 1947?",["Satchel Paige","Jackie Robinson","Larry Doby"],1],["What is the oldest current MLB ballpark?",["Wrigley Field","Fenway Park","Dodger Stadium"],1],["Who won the 2026 World Series?",["Milwaukee Brewers","Tampa Bay Rays","Los Angeles Dodgers"],0]];
 let qi=0,score=0;const qq=document.getElementById('quizQ'),qa=document.getElementById('quizA'),qs=document.getElementById('quizScore');
 function showQuiz(){if(qi>=quiz.length){qq.textContent='Final score: '+score+' / '+quiz.length+(score===5?' — Cooperstown material. 🏆':' — run it back, skipper.');qa.innerHTML='<button onclick="qi=0;score=0;showQuiz()">Play again</button>';qs.textContent='';return;}
-qq.textContent=(qi+1)+'. '+quiz[qi][0];qs.textContent='Score: '+score;qa.innerHTML='';quiz[qi][1].forEach((a,i)=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>{const right=i===quiz[qi][2];b.className=right?'correct':'wrong';if(right)score++;qa.querySelectorAll('button').forEach(x=>x.disabled=true);setTimeout(()=>{qi++;showQuiz();},850);};qa.appendChild(b);});}
+qq.textContent=(qi+1)+'. '+quiz[qi][0];qs.textContent='Score: '+score;qa.innerHTML='';quiz[qi][1].forEach((a,i)=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>{const right=i===quiz[qi][2];b.className=right?'correct':'wrong';if(right)score++;qa.querySelectorAll('button').forEach(x=>x.disabled=true);setTimeout(()=>{qi++;showQuiz();
+// ---- fan hub: everything clickable ----
+const modal=document.getElementById('modal'),modalBody=document.getElementById('modalBody');
+function openModal(html){modalBody.innerHTML=html;modal.style.display='block';document.body.style.overflow='hidden';}
+function closeModal(){modal.style.display='none';document.body.style.overflow='';}
+document.getElementById('modalX').onclick=closeModal;
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+const playerPhotos={'Babe Ruth':'assets/babe-ruth.jpg','Jackie Robinson':'assets/jackie-robinson.jpg','Lou Gehrig':'assets/lou-gehrig.jpg','Satchel Paige':'assets/satchel-paige.jpg','Ty Cobb':'assets/ty-cobb.jpg','Honus Wagner':'assets/honus-wagner.jpg','Cy Young':'assets/walter-johnson.jpg'};
+function openPlayer(name){const d=data.find(x=>x.name===name);if(!d)return;
+const img=playerPhotos[name]?`<img src="${playerPhotos[name]}" alt="${name}">`:'';
+openModal(`${img}<span class="tag">${d.kind}</span><h3>${d.name}</h3><p><b>${d.stat}</b> • ${d.sub}</p><p>${d.note}</p><a class="go" href="#search" onclick="closeModal();document.getElementById('q').value='${d.name.split(' ').pop()}';document.getElementById('q').dispatchEvent(new Event('input'))">See in search →</a>`);}
+document.querySelectorAll('[data-player]').forEach(el=>el.addEventListener('click',()=>openPlayer(el.dataset.player)));
+document.querySelectorAll('.trending button').forEach(b=>b.onclick=()=>openPlayer(b.dataset.go));
+// era / hall / negro / park / title cards open a big readable sheet
+document.querySelectorAll('.card:not(.result)').forEach(card=>{
+ if(card.id==='leaderBox')return;
+ const tap=document.createElement('span');tap.className='tap';tap.textContent='Tap →';card.appendChild(tap);
+ card.addEventListener('click',()=>{const h=card.querySelector('h3');const y=card.querySelector('.year');
+ openModal(`${y?`<span class="tag">${y.textContent}</span>`:''}<h3>${h?h.textContent:'Archive'}</h3>${[...card.querySelectorAll('p')].map(p=>`<p>${p.innerHTML}</p>`).join('')}`);});
+});
+// timeline entries
+document.querySelectorAll('.timeline article').forEach(a=>a.addEventListener('click',()=>{
+ openModal(`<span class="tag">${a.querySelector('.year').textContent}</span><h3>${a.querySelector('h3').textContent}</h3><p>${a.querySelector('p').innerHTML}</p>`);}));
+// leader rows -> player card if we have him, else sheet
+document.getElementById('leaderBox').addEventListener('click',e=>{const row=e.target.closest('.bar-row');if(!row)return;
+ const name=row.querySelector('div').firstChild.textContent.trim();
+ if(data.find(x=>x.name===name))openPlayer(name);
+ else openModal(`<span class="tag">All-Time Leader</span><h3>${name}</h3><p>${row.innerText.replace(/\n/g,' • ')}</p><p>One of the mountain tops of the record book.</p>`);});
+// world series rows
+document.getElementById('wsBody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr||tr.cells.length<4)return;
+ openModal(`<span class="tag">${tr.cells[0].innerText} World Series</span><h3>${tr.cells[1].innerText}</h3><p>Beat: <b>${tr.cells[2].innerText}</b></p><p>${tr.cells[3].innerText}</p>`);});
+},850);};qa.appendChild(b);});}
 showQuiz();
+// ---- fan hub: everything clickable ----
+const modal=document.getElementById('modal'),modalBody=document.getElementById('modalBody');
+function openModal(html){modalBody.innerHTML=html;modal.style.display='block';document.body.style.overflow='hidden';}
+function closeModal(){modal.style.display='none';document.body.style.overflow='';}
+document.getElementById('modalX').onclick=closeModal;
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+const playerPhotos={'Babe Ruth':'assets/babe-ruth.jpg','Jackie Robinson':'assets/jackie-robinson.jpg','Lou Gehrig':'assets/lou-gehrig.jpg','Satchel Paige':'assets/satchel-paige.jpg','Ty Cobb':'assets/ty-cobb.jpg','Honus Wagner':'assets/honus-wagner.jpg','Cy Young':'assets/walter-johnson.jpg'};
+function openPlayer(name){const d=data.find(x=>x.name===name);if(!d)return;
+const img=playerPhotos[name]?`<img src="${playerPhotos[name]}" alt="${name}">`:'';
+openModal(`${img}<span class="tag">${d.kind}</span><h3>${d.name}</h3><p><b>${d.stat}</b> • ${d.sub}</p><p>${d.note}</p><a class="go" href="#search" onclick="closeModal();document.getElementById('q').value='${d.name.split(' ').pop()}';document.getElementById('q').dispatchEvent(new Event('input'))">See in search →</a>`);}
+document.querySelectorAll('[data-player]').forEach(el=>el.addEventListener('click',()=>openPlayer(el.dataset.player)));
+document.querySelectorAll('.trending button').forEach(b=>b.onclick=()=>openPlayer(b.dataset.go));
+// era / hall / negro / park / title cards open a big readable sheet
+document.querySelectorAll('.card:not(.result)').forEach(card=>{
+ if(card.id==='leaderBox')return;
+ const tap=document.createElement('span');tap.className='tap';tap.textContent='Tap →';card.appendChild(tap);
+ card.addEventListener('click',()=>{const h=card.querySelector('h3');const y=card.querySelector('.year');
+ openModal(`${y?`<span class="tag">${y.textContent}</span>`:''}<h3>${h?h.textContent:'Archive'}</h3>${[...card.querySelectorAll('p')].map(p=>`<p>${p.innerHTML}</p>`).join('')}`);});
+});
+// timeline entries
+document.querySelectorAll('.timeline article').forEach(a=>a.addEventListener('click',()=>{
+ openModal(`<span class="tag">${a.querySelector('.year').textContent}</span><h3>${a.querySelector('h3').textContent}</h3><p>${a.querySelector('p').innerHTML}</p>`);}));
+// leader rows -> player card if we have him, else sheet
+document.getElementById('leaderBox').addEventListener('click',e=>{const row=e.target.closest('.bar-row');if(!row)return;
+ const name=row.querySelector('div').firstChild.textContent.trim();
+ if(data.find(x=>x.name===name))openPlayer(name);
+ else openModal(`<span class="tag">All-Time Leader</span><h3>${name}</h3><p>${row.innerText.replace(/\n/g,' • ')}</p><p>One of the mountain tops of the record book.</p>`);});
+// world series rows
+document.getElementById('wsBody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr||tr.cells.length<4)return;
+ openModal(`<span class="tag">${tr.cells[0].innerText} World Series</span><h3>${tr.cells[1].innerText}</h3><p>Beat: <b>${tr.cells[2].innerText}</b></p><p>${tr.cells[3].innerText}</p>`);});
+
 </script></body></html>
